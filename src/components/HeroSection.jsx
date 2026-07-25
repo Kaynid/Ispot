@@ -48,8 +48,8 @@ export default function HeroSection() {
       */}
       <div ref={containerRef} className="hero-scroll-container" style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden' }}>
         
-        {/* Canvas for the frame sequence. Scaled up slightly to crop out the Gemini watermark at the edges. */}
-        <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.05)' }} />
+        {/* Canvas for the frame sequence. Scaled up significantly to completely crop out the Gemini watermark at the edges. */}
+        <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.15)' }} />
         
         {/* Vignette to darken edges for text readability */}
         <div 
