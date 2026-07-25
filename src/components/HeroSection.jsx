@@ -48,10 +48,10 @@ export default function HeroSection() {
       */}
       <div ref={containerRef} className="hero-scroll-container" style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden' }}>
         
-        {/* Canvas for the frame sequence */}
-        <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        {/* Canvas for the frame sequence. Scaled up slightly to crop out the Gemini watermark at the edges. */}
+        <canvas ref={canvasRef} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.05)' }} />
         
-        {/* Vignette specifically to hide the Gemini watermark on the frames */}
+        {/* Vignette to darken edges for text readability */}
         <div 
           style={{ 
             position: 'absolute', 
@@ -66,7 +66,7 @@ export default function HeroSection() {
             bottom: 0, 
             left: 0, 
             right: 0, 
-            height: '150px', 
+            height: '250px', 
             background: 'linear-gradient(to top, rgba(5,5,5,1) 0%, transparent 100%)', 
             pointerEvents: 'none' 
           }} 
@@ -101,6 +101,11 @@ export default function HeroSection() {
             initial={{ opacity: 0 }}
             animate={isLoaded ? { opacity: 0.4 } : {}}
             transition={{ duration: 1, delay: 1.5 }}
+            style={{ cursor: 'pointer', zIndex: 10 }}
+            onClick={() => {
+              const el = document.getElementById('store');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
           >
             <span className="scroll-arrow">↓</span>
             <span>Scroll to Purchase</span>
